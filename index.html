@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>수업 교체 관리</title>
-<link rel="stylesheet" href="css/style.css?v=20260910a">
+<link rel="stylesheet" href="css/style.css?v=20261211a">
 </head>
 <body>
 
@@ -13,13 +13,16 @@
       <h1 class="app-title">📚 수업 교체 관리</h1>
       <div class="header-actions">
         <button class="btn btn-sm" id="btn-settings">⚙ 시간표 설정</button>
-        <button class="btn btn-sm" id="btn-sync">🔌 동기화</button>
+        <button class="btn btn-sm" id="btn-sync">⏳ 연결 중</button>
+        <button class="btn btn-sm" id="btn-history">🕘 기록 보관함</button>
         <button class="btn btn-sm" id="btn-export">⬇ 내보내기</button>
         <button class="btn btn-sm" id="btn-import">⬆ 가져오기</button>
         <input type="file" id="f-import-file" accept="application/json" hidden>
         <button class="btn btn-sm btn-danger" id="btn-reset-semester">🗓 학기말 초기화</button>
       </div>
     </header>
+
+    <div id="sync-banner" class="sync-banner" hidden></div>
 
     <nav class="tabs">
       <button class="tab-btn active" data-tab="base">기본 시간표</button>
@@ -60,13 +63,14 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <!-- ?v= 는 캐시 무효화용. JS 파일을 고칠 때마다 이 값을 함께 올려서, 브라우저가 예전 파일과
        새 파일을 섞어 쓰다가 앱이 시작조차 못 하는 일을 막는다. -->
-  <script src="js/constants.js?v=20260910a"></script>
-  <script src="js/storage.js?v=20260910a"></script>
-  <script src="js/modal.js?v=20260910a"></script>
-  <script src="js/sync.js?v=20260910a"></script>
-  <script src="js/timetable.js?v=20260910a"></script>
-  <script src="js/swaplog.js?v=20260910a"></script>
-  <script src="js/swap.js?v=20260910a"></script>
-  <script src="js/app.js?v=20260910a"></script>
+  <script src="js/constants.js?v=20261211a"></script>
+  <script src="js/merge.js?v=20261211a"></script>
+  <script src="js/storage.js?v=20261211a"></script>
+  <script src="js/modal.js?v=20261211a"></script>
+  <script src="js/sync.js?v=20261211a"></script>
+  <script src="js/timetable.js?v=20261211a"></script>
+  <script src="js/swaplog.js?v=20261211a"></script>
+  <script src="js/swap.js?v=20261211a"></script>
+  <script src="js/app.js?v=20261211a"></script>
 </body>
 </html>

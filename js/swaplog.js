@@ -145,7 +145,8 @@ const SwapLog = (() => {
       const id = card.dataset.id;
       card.querySelector('[data-action="edit"]').addEventListener('click', () => openDetail(id));
       card.querySelector('[data-action="delete"]').addEventListener('click', () => {
-        if (confirm('이 수업 교체 일지를 삭제할까요?')) {
+        if (confirm('이 수업 교체 일지를 삭제할까요?\n(삭제 직전 내용은 🕘 기록 보관함에 남습니다)')) {
+          SyncUI.protect('교체일지 삭제 전');
           Store.removeLog(id);
           renderList();
         }

@@ -51,6 +51,7 @@ const AppUI = (() => {
     });
     on('btn-settings', 'click', openSettingsModal);
     on('btn-sync', 'click', () => SyncUI.openModal());
+    on('btn-history', 'click', () => SyncUI.openHistoryModal());
     on('btn-new-log', 'click', () => {
       const log = SwapLog.createBlank();
       SwapLog.openDetail(log.id);
@@ -75,10 +76,14 @@ const AppUI = (() => {
       const file = e.target.files[0];
       e.target.value = '';
       if (!file) return;
-      if (!confirm('백업 파일을 불러오면 이 기기에 저장된 현재 데이터가 모두 파일 내용으로 덮어써집니다. 계속할까요?')) return;
+      if (!confirm('백업 파일을 불러오면 지금 데이터가 모두 파일 내용으로 바뀝니다.\n(바뀌기 직전의 지금 내용은 🕘 기록 보관함에 먼저 저장되므로 다시 되돌릴 수 있습니다)\n\n계속할까요?')) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
+          let parsed = null;
+          try { parsed = JSON.parse(reader.result); } catch (e) { /* 아래에서 안내 */ }
+          if (!parsed || !Array.isArray(parsed.classes)) throw new Error('이 앱에서 내보낸 백업 파일이 아닌 것 같습니다.');
+          SyncUI.protect('파일 가져오기 전');
           Store.importState(reader.result);
           TimetableUI.renderBase();
           TimetableUI.renderDaily();
@@ -91,7 +96,8 @@ const AppUI = (() => {
       reader.readAsText(file);
     });
     on('btn-reset-semester', 'click', () => {
-      if (!confirm('학기말 초기화를 진행할까요?\n\n모든 학급의 기본 시간표(과목·담당 선생님)와 "수업 교체" 기록이 모두 삭제되어 빈 시간표로 돌아갑니다(학급 자체는 남아있습니다).\n이미 작성된 수업 교체일지 문서는 삭제되지 않습니다.')) return;
+      if (!confirm('학기말 초기화를 진행할까요?\n\n모든 학급의 기본 시간표(과목·담당 선생님)와 "수업 교체" 기록이 모두 삭제되어 빈 시간표로 돌아갑니다(학급 자체는 남아있습니다).\n이미 작성된 수업 교체일지 문서는 삭제되지 않습니다.\n(초기화 직전의 내용은 🕘 기록 보관함에 저장되어 나중에도 되돌릴 수 있습니다)')) return;
+      SyncUI.protect('학기말 초기화 전');
       Store.resetSemester();
       TimetableUI.renderBase();
       TimetableUI.renderDaily();

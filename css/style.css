@@ -13,7 +13,7 @@ body {
   margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
 }
 .app-title { font-size: 22px; margin: 0; }
-.header-actions { display: flex; gap: 8px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e1e5ea; }
 .tab-btn {
@@ -163,3 +163,38 @@ body {
 .class-chip.active { background: #2b6ef2; border-color: #2b6ef2; color: #fff; font-weight: 600; }
 .class-manage-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .class-manage-row .class-manage-name { flex: 1; }
+
+/* 동기화 상태 · 기록 보호 */
+.btn-sync-danger { background: #fdeceb; color: #a01f18; border-color: #d0342c; font-weight: 600; }
+.btn-sync-warn { background: #fff7e6; color: #7a4a00; border-color: #f3c96b; }
+
+.sync-banner { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.sync-banner[hidden] { display: none; }
+.sync-banner-item {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; border: 1px solid;
+}
+.sync-banner-text { flex: 1; min-width: 220px; }
+.sync-banner-text small { opacity: .8; }
+.sync-banner-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.sync-banner-danger { background: #fdeceb; color: #a01f18; border-color: #d0342c; }
+.sync-banner-warn { background: #fff7e6; color: #7a4a00; border-color: #f3c96b; }
+.sync-banner-info { background: #eaf2ff; color: #1d3f8a; border-color: #b7cdf7; }
+
+.history-h { margin: 16px 0 8px; font-size: 14px; color: #334; }
+.history-h small { font-weight: normal; color: #889; }
+.history-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
+.history-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  border: 1px solid #e1e5ea; border-radius: 6px; padding: 8px 10px; background: #fff;
+}
+.history-row-pinned { border-color: #b7cdf7; background: #f3f7ff; }
+.history-info { flex: 1; min-width: 200px; }
+.history-title { font-size: 13px; font-weight: 600; color: #334; }
+.history-counts { font-size: 12px; color: #778; }
+.history-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.history-warn { color: #a01f18; background: #fdeceb; border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+.merge-summary { margin: 6px 0 10px 18px; padding: 0; font-size: 13px; }
+.merge-logs { margin: 6px 0 0 18px; padding: 0; font-size: 12px; max-height: 220px; overflow-y: auto; }
+.tag-new { color: #1f7a3a; font-weight: 600; }
+.tag-diff { color: #a06a00; }

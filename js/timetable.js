@@ -245,6 +245,7 @@ const TimetableUI = (() => {
     document.querySelectorAll('[data-remove-class]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!confirm('이 학급과 학급의 시간표를 삭제할까요?')) return;
+        SyncUI.protect('학급 삭제 전');
         Store.removeClass(btn.dataset.removeClass);
         openManageClassesModal(onChange);
         onChange();

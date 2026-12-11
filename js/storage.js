@@ -346,7 +346,7 @@ const Store = (() => {
   }
 
   return {
-    get, save, onChange, applyRemoteState,
+    get, save, onChange, applyRemoteState, normalize: normalizeState,
     getClasses, getActiveClassId, setActiveClassId, addClass, renameClass, removeClass,
     getBaseCell, setBaseCell, removeBaseCell,
     getSwap, getSwapChain, getSwapsForCell, pushSwap, replaceLastSwap, popSwap, removeSwap, removeSwapById, updateSwapInChain, resetSemester,
